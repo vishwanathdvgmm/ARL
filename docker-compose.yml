@@ -1,0 +1,24 @@
+# Optional local PostgreSQL profile for ARL development.
+# Users with an existing compatible PostgreSQL installation do not need Docker.
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: arl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${ARL_PG_USER:-arl}
+      POSTGRES_PASSWORD: ${ARL_PG_PASSWORD:-arl}
+      POSTGRES_DB: ${ARL_PG_DB:-arl}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - arl_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ARL_PG_USER:-arl} -d ${ARL_PG_DB:-arl}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  arl_postgres_data:

@@ -1,0 +1,38 @@
+[project]
+name = "arl-workspace"
+version = "0.2.1"
+description = "AI Research Laboratory (ARL) monorepo workspace"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+dependencies = ["arl"]
+
+[tool.uv.sources]
+arl = { workspace = true }
+
+[tool.uv.workspace]
+members = ["backend"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1.0",
+    "mypy>=1.13,<2.0",
+    "pytest>=8.3,<9.0",
+    "ruff>=0.8,<1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["backend/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
